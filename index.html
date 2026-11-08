@@ -98,6 +98,7 @@
     <main class="main">
         <section class="hero" id="home">
             <div class="content">
+                <div class="hero-stage">
                 <header class="hero-heading heading">
                     <div class="heading-top">
                         <svg class="heading-top-logo" data-reveal="top" viewBox="0 0 1121 1006">
@@ -118,44 +119,20 @@
                     </div>
                 </header>
 
-                <div class="hero-blurb" data-reveal="">
-                    <p>IlluminatiCoin grew out of ancient symbols and the long search for hidden knowledge. The work is to look within, find the light, and share it with others.</p>
-                    <p>Holding <strong class="nati">$NATI</strong> is an invitation into that circle: a community of holders learning together and passing on what they find.</p>
-                    <p><strong class="nati">$NATI</strong> is a coin for those who seek knowledge. Launched in stealth with no presale, zero tax, LP burnt, and the contract renounced. Holders walk a path of discovery, and carry what they learn onto Verus.</p>
-                </div>
-
-                <p class="hero-promise" data-reveal="">From meme to an MEV-free, identity-enabled, privacy-focused asset on Verus.</p>
-
-                <div class="path" id="path">
-                    <p class="path-order">Buy <strong class="nati">$NATI</strong> · Bridge to an R-address · Import NATI.vETH</p>
-                    <div class="path-doors">
-                        <article class="door" id="buy">
-                            <p class="door-kicker">Ethereum</p>
-                            <h2>You hold <strong class="nati">$NATI</strong></h2>
-                            <p class="door-line">ERC-20. Stealth launch, zero tax, LP burnt, contract renounced.</p>
-                            <p class="door-line">Contract <a href="https://etherscan.io/token/0x0B9aE6b1D4f0EEeD904D1CEF68b9bd47499f3fFF" rel="noopener noreferrer" target="_blank">0x0B9aE6b1D4f0EEeD904D1CEF68b9bd47499f3fFF</a></p>
-                            <ol class="door-steps">
-                                <li>Create a wallet. MetaMask, or another wallet you already use.</li>
-                                <li>Get ETH into that wallet.</li>
-                                <li>On Uniswap, paste the contract, select NATI, and confirm.</li>
-                                <li>Zero tax. Slippage only matters when the market is moving.</li>
-                            </ol>
-                            <a class="btn" href="https://app.uniswap.org/swap?inputCurrency=ETH&amp;outputCurrency=0x0B9aE6b1D4f0EEeD904D1CEF68b9bd47499f3fFF" rel="noopener noreferrer" target="_blank">Buy on Uniswap</a>
-                        </article>
-                        <article class="door" id="verus">
-                            <p class="door-kicker">Verus</p>
-                            <h2>You hold <strong class="nati">NATI.vETH</strong></h2>
-                            <p class="door-line">10,000 <strong class="nati">$NATI</strong> = 1 <strong class="nati">NATI.vETH</strong>. Coming back, the bridge multiplies by 10,000.</p>
-                            <p class="door-line">Import NATI.vETH in Verus Desktop under Multiverse, or on mobile with Add PBaaS currency. That wallet gives you an R-address.</p>
-                            <ol class="door-steps">
-                                <li>Bridge from the Ethereum wallet that holds <strong class="nati">$NATI</strong>.</li>
-                                <li>Fee is 0.003 ETH plus gas.</li>
-                                <li>Allow up to 60 minutes for the bridge to finish.</li>
-                                <li>Two AMM baskets are live. Trading there sits outside Ethereum MEV bots.</li>
-                            </ol>
-                            <a class="btn" href="https://www.nativerusbridge.com" rel="noopener noreferrer" target="_blank">Open the bridge</a>
-                        </article>
+                <div class="hero-copy">
+                    <div class="hero-blurb" data-reveal="">
+                        <p>IlluminatiCoin grew out of ancient symbols and the long search for hidden knowledge. Holding <strong class="nati">$NATI</strong> is an invitation into that circle: look within, find the light, and share it.</p>
                     </div>
+
+                    <p class="hero-promise" data-reveal="">From meme to an MEV-free, identity-enabled, privacy-focused asset on Verus.</p>
+
+                    <ul class="hero-facts" data-reveal="">
+                        <li>Stealth launch</li>
+                        <li>No presale</li>
+                        <li>Zero tax</li>
+                        <li>LP burnt</li>
+                        <li>Contract renounced</li>
+                    </ul>
                 </div>
 
                 <div class="hero-bottom">
@@ -228,13 +205,50 @@
                         </ul>
                     </div>
                 </div>
+                </div>
+
+                <div class="path" id="path">
+                    <div class="path-doors">
+                        <article class="door" id="buy">
+                            <p class="door-kicker">Ethereum</p>
+                            <h2>You hold <strong class="nati">$NATI</strong></h2>
+                            <p class="door-line">ERC-20 on Uniswap.</p>
+                            <a class="btn" href="https://app.uniswap.org/swap?inputCurrency=ETH&amp;outputCurrency=0x0B9aE6b1D4f0EEeD904D1CEF68b9bd47499f3fFF" rel="noopener noreferrer" target="_blank">Buy on Uniswap</a>
+                            <details class="door-more">
+                                <summary>How to buy</summary>
+                                <p class="door-line">Contract <a href="https://etherscan.io/token/0x0B9aE6b1D4f0EEeD904D1CEF68b9bd47499f3fFF" rel="noopener noreferrer" target="_blank">0x0B9aE6b1D4f0EEeD904D1CEF68b9bd47499f3fFF</a></p>
+                                <ol class="door-steps">
+                                    <li>Create a wallet. MetaMask, or another wallet you already use.</li>
+                                    <li>Get ETH into that wallet.</li>
+                                    <li>On Uniswap, paste the contract, select NATI, and confirm.</li>
+                                    <li>Zero tax. Slippage only matters when the market is moving.</li>
+                                </ol>
+                            </details>
+                        </article>
+                        <article class="door" id="verus">
+                            <p class="door-kicker">Verus</p>
+                            <h2>You hold <strong class="nati">NATI.vETH</strong></h2>
+                            <p class="door-line">10,000 <strong class="nati">$NATI</strong> = 1 <strong class="nati">NATI.vETH</strong>.</p>
+                            <a class="btn" href="https://www.nativerusbridge.com" rel="noopener noreferrer" target="_blank">Open the bridge</a>
+                            <details class="door-more">
+                                <summary>How to bridge</summary>
+                                <p class="door-line">Import NATI.vETH in Verus Desktop under Multiverse, or on mobile with Add PBaaS currency. That wallet gives you an R-address. Coming back, the bridge multiplies by 10,000.</p>
+                                <ol class="door-steps">
+                                    <li>Bridge from the Ethereum wallet that holds <strong class="nati">$NATI</strong>.</li>
+                                    <li>Fee is 0.003 ETH plus gas.</li>
+                                    <li>Allow up to 60 minutes for the bridge to finish.</li>
+                                    <li>Two AMM baskets are live. Trading there sits outside Ethereum MEV bots.</li>
+                                </ol>
+                            </details>
+                        </article>
+                    </div>
+                </div>
             </div>
 
             <div class="bg">
                 <div class="hero-bg"></div>
             </div>
         </section>
-
 
         <section class="road" id="basket">
             <div class="content">
