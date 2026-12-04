@@ -137,19 +137,6 @@ if (ifMobile()) {
   html.classList.add('mobile')
 }
 
-/** Lenis */
-
-const lenis = new Lenis({
-  duration: 1
-})
-
-function raf(time) {
-  lenis.raf(time)
-  requestAnimationFrame(raf)
-}
-
-requestAnimationFrame(raf)
-
 //GSAP Start
 
 gsap.registerPlugin(ScrollTrigger)
@@ -160,13 +147,36 @@ gsap.config({
   nullTargetWarn: false
 })
 
-lenis.on('scroll', ScrollTrigger.update)
+/** Scroll */
 
-gsap.ticker.add((time)=>{
-  lenis.raf(time * 1000)
-})
+// Phones and tablets scroll natively. Lenis only smooths the mouse wheel, and
+// running it on touch fought the browser's own momentum scroll.
+const touch = window.matchMedia('(hover: none), (pointer: coarse)').matches || ifMobile()
 
-gsap.ticker.lagSmoothing(0)
+if (touch) {
+  // A phone's address bar resizes the viewport while you scroll. Refreshing
+  // ScrollTrigger on that resize measures from the top and could leave the page
+  // there, so refresh only when the width changes (rotation).
+  ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' })
+  let width = window.innerWidth
+  window.addEventListener('resize', () => {
+    if (window.innerWidth === width) return
+    width = window.innerWidth
+    ScrollTrigger.refresh()
+  })
+} else {
+  const lenis = new Lenis({
+    duration: 1
+  })
+
+  // One clock only. Driving Lenis from both requestAnimationFrame and the GSAP
+  // ticker mixed two time bases and could snap the page back to the top.
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000)
+  })
+  gsap.ticker.lagSmoothing(0)
+}
 
 /** Motifs */
 
