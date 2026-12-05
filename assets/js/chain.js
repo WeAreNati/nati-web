@@ -113,6 +113,7 @@
   // The fee splits into (levels + 2) equal shares. Any referral takes one share
   // off, and each referral level earns one. The ladder is the net cost when the
   // buyer holds the first 1, 2, ... levels and those shares come back to them.
+  // It starts after the plain referral price, which has its own row.
   function fillIdCard(currency, id, byId) {
     var card = document.querySelector('[data-id-card="' + id + '"]')
     var fee = num(currency.idregistrationfees)
@@ -148,7 +149,7 @@
     if (feeId === NATI_VETH) set("nati", "≈ " + fmt(fee * 10000))
 
     if (!referrals || vrscPer == null) return
-    var steps = [fee]
+    var steps = []
     for (var k = 1; k <= levels; k++) steps.push(fee - share * (k + 1))
     set("ladder-vrsc", steps.map(function (n) { return fmt2(n * vrscPer) }).join(" · ") + " VRSC")
     if (usdPerVrsc != null) {
