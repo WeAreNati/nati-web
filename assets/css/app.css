@@ -2540,6 +2540,11 @@ html, body {
   opacity: .45;
 }
 
+/* Phones: a little brighter, so the thinner rain still reads. */
+@media (max-width: 699px) {
+  .matrix { opacity: .65; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .matrix { display: none; }
 }

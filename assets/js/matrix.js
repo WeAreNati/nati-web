@@ -54,14 +54,18 @@
   var size, rowH, colW, rows, columns, width, height, ratio
 
   // Share of columns that fall as plain pixel blocks instead of characters.
+  // Phones get more of them: the screen is narrow, so the rain needs more lanes
+  // filled and more blocks to read as rain at all.
   var BLOCKS = .23
+  var phone = false
+  function blockShare() { return phone ? .4 : BLOCKS }
   var BLOCK_ALPHA = { 4: .45, 6: .7, 8: 1 }
 
   function spawn(col, now, first) {
-    col.wait = now + (first ? 0 : between(400, 4000))
+    col.wait = now + (first ? 0 : phone ? between(150, 1500) : between(400, 4000))
     col.last = now
     col.top = 0
-    if (Math.random() < BLOCKS) {
+    if (Math.random() < blockShare()) {
       col.kind = "blocks"
       col.w = pick([4, 6, 8])
       col.cell = col.w + 2
@@ -119,16 +123,18 @@
     canvas.width = Math.round(width * ratio)
     canvas.height = Math.round(height * ratio)
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-    size = width < 700 ? 12 : 14
+    phone = width < 700
+    size = phone ? 12 : 14
     rowH = Math.round(size * 1.2)
-    colW = width < 700 ? size * 2.4 : size * 1.9
+    colW = phone ? size * 1.8 : size * 1.9
     rows = Math.ceil(height / rowH) + 1
     var count = Math.floor(width / colW)
     var now = performance.now()
     columns = []
     for (var i = 0; i < count; i++) {
-      // Leave about half the lanes empty so the rain stays light.
-      if (Math.random() < .5) continue
+      // Leave about half the lanes empty so the rain stays light. Phones keep
+      // more lanes, since their screen has so few to begin with.
+      if (Math.random() < (phone ? .25 : .5)) continue
       var col = { x: Math.round(i * colW + colW / 2) }
       spawn(col, now, true)
       columns.push(col)
