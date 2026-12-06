@@ -2543,9 +2543,9 @@ html, body {
   opacity: .45;
 }
 
-/* Phones: a little brighter, so the thinner rain still reads. */
+/* Phones: a touch brighter, so the thinner rain still reads. */
 @media (max-width: 699px) {
-  .matrix { opacity: .65; }
+  .matrix { opacity: .5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
