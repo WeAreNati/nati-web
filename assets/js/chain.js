@@ -1,9 +1,8 @@
 (function () {
-  // The Verus baskets reset when Verus DeFi comes back online, so their live
-  // numbers are wrong until then. While this is false the basket cards and the
-  // ID prices keep the placeholders written in index.html. Set it to true after
-  // the reset to bring the live Verus numbers back. Ethereum data stays live.
-  var VERUS_LIVE = false
+  // Switch for the live Verus numbers: basket cards and ID prices. Verus DeFi
+  // is back online, so it is on. Set it to false to fall back to the
+  // placeholders written in index.html. Ethereum data stays live either way.
+  var VERUS_LIVE = true
 
   var VRSC = "i5w5MuNik5NtLcYmNzcvaoixooEebB6MGV"
   var NATI_VETH = "iL62spNN42Vqdxh8H5nrfNe8d6Amsnfkdx"
