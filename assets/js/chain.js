@@ -109,6 +109,13 @@
     return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n)
   }
 
+  function fmt4(n) {
+    return new Intl.NumberFormat("en-US", { maximumSignificantDigits: 4 }).format(n)
+  }
+
+  // The fee is priced in one of the basket's reserves (NATI.vETH) but paid in
+  // the basket's own token, converted at the basket's price. The token's name
+  // is written on the card in index.html.
   // The fee splits into (levels + 2) equal shares. A referral takes one share
   // off the price and pays one share to each referrer, up to `levels` names
   // back along the chain. A buyer who owns k of those names gets k shares
@@ -136,12 +143,20 @@
     if (feeId === VRSC) vrscPer = 1
     else if (feePrice && vrscPrice) vrscPer = vrscPrice / feePrice
 
-    // "≈ $0.28 · 0.53 VRSC" for an amount of the fee currency. It is empty
-    // until the prices are known, and the page hides an empty line.
+    // What an amount of the fee currency comes to in the basket's own token.
+    var token = card.getAttribute("data-id-token")
+    function inToken(amount) {
+      return token && feePrice ? fmt4(amount / feePrice) + " " + token : null
+    }
+
+    // "≈ 0.0244 NATI · $0.28 · 0.53 VRSC" for an amount of the fee currency.
+    // It is empty until the prices are known, and the page hides an empty line.
     function approx(amount) {
-      if (vrscPer == null) return ""
-      var vrsc = fmt2(amount * vrscPer) + " VRSC"
-      return "≈ " + (usdPerVrsc != null ? usd(amount * vrscPer * usdPerVrsc) + " · " : "") + vrsc
+      var parts = []
+      if (inToken(amount)) parts.push(inToken(amount))
+      if (vrscPer != null && usdPerVrsc != null) parts.push(usd(amount * vrscPer * usdPerVrsc))
+      if (vrscPer != null) parts.push(fmt2(amount * vrscPer) + " VRSC")
+      return parts.length ? "≈ " + parts.join(" · ") : ""
     }
 
     function set(field, text) {
@@ -150,6 +165,7 @@
     }
     set("fee", fmt(fee))
     set("unit", unit)
+    if (inToken(fee)) set("token", "≈ " + inToken(fee))
     set("referral", referrals ? fmt(fee - share) + " " + unit : "Off")
     set("referral-est", referrals ? approx(fee - share) : "")
     if (vrscPer != null) set("vrsc", "≈ " + fmt2(fee * vrscPer))

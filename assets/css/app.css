@@ -2191,6 +2191,11 @@ html, body {
   color: rgba(var(--c-primary-rgb), .6);
 }
 
+/* The amount and its token stay on one line; the label wraps instead. */
+.id-card [data-id-field="token"] {
+  white-space: nowrap;
+}
+
 /* The dollar and VRSC line stays out of the way until live prices fill it. */
 .id-price small:empty {
   display: none;

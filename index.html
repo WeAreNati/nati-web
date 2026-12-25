@@ -26,8 +26,8 @@
     <link rel="canonical" href="https://illuminaticoin.io/">
     <link as="font" crossorigin="" href="./assets/fonts/inter/Inter-roman.var.woff2?v=3.19" rel="preload" type="font/woff2" />
     <link as="font" crossorigin="" href="./assets/fonts/tilting/Titling-Gothic-FB-Wide-Bold.woff2" rel="preload" type="font/woff2" />
-    <link as="style" href="./assets/css/app.css?v=wave3ze" rel="preload" />
-    <link href="./assets/css/app.css?v=wave3ze" rel="stylesheet" />
+    <link as="style" href="./assets/css/app.css?v=wave3zf" rel="preload" />
+    <link href="./assets/css/app.css?v=wave3zf" rel="stylesheet" />
     <link as="script" href="./assets/js/vendor.js" rel="preload" />
     <script defer src="./assets/js/vendor.js"></script>
     <link as="script" href="./assets/js/app.js?v=wave3zc" rel="preload" />
@@ -373,11 +373,12 @@
                 <p class="markets-label" data-reveal="">What it costs right now</p>
 
                 <div class="baskets">
-                        <article class="basket id-card" data-reveal="" data-id-card="iRt7tpLewArQnRddBVFARGKJStK6w5pDmC">
+                        <article class="basket id-card" data-reveal="" data-id-card="iRt7tpLewArQnRddBVFARGKJStK6w5pDmC" data-id-token="NATI">
                             <p class="basket-kicker">Issued by the NATI basket</p>
                             <h3><span>yourname<wbr>.NATI@</span></h3>
                             <p class="id-fee"><b data-id-field="fee">333.33</b> <span data-id-field="unit">NATI.vETH</span></p>
                             <ul class="basket-reserves">
+                                <li><span>Paid in basket token</span> <b data-id-field="token">NATI</b></li>
                                 <li><span>In USD</span> <b data-id-field="usd">—</b></li>
                                 <li><span>In VRSC</span> <b data-id-field="vrsc">—</b></li>
                                 <li><span>In $NATI</span> <b data-id-field="nati">≈ 3,333,333</b></li>
@@ -386,11 +387,12 @@
                                 <li class="id-price" data-id-step><span>With your own referral</span> <b><span>111.11 NATI.vETH</span><small></small></b></li>
                             </ul>
                         </article>
-                        <article class="basket id-card" data-reveal="" data-id-card="iH37kRsdfoHtHK5TottP1Yfq8hBSHz9btw">
+                        <article class="basket id-card" data-reveal="" data-id-card="iH37kRsdfoHtHK5TottP1Yfq8hBSHz9btw" data-id-token="NATI&#x1F989;">
                             <p class="basket-kicker">Issued by the NATI&#x1F989; basket</p>
                             <h3><span>yourname<wbr>.NATI&#x1F989;@</span></h3>
                             <p class="id-fee"><b data-id-field="fee">3,333.33</b> <span data-id-field="unit">NATI.vETH</span></p>
                             <ul class="basket-reserves">
+                                <li><span>Paid in basket token</span> <b data-id-field="token">NATI&#x1F989;</b></li>
                                 <li><span>In USD</span> <b data-id-field="usd">—</b></li>
                                 <li><span>In VRSC</span> <b data-id-field="vrsc">—</b></li>
                                 <li><span>In $NATI</span> <b data-id-field="nati">≈ 33,333,333</b></li>
@@ -402,8 +404,8 @@
                             </ul>
                         </article>
                 </div>
-                <p class="basket-note" data-id-note>Each basket sets the price of its names, and you pay in NATI.vETH. Register with our referral ID and you pay a third less on NATI, a fifth less on NATI&#x1F989;. The same amount goes to whoever owns the referral ID. So once you own a name, use it as the referral for your next one and that amount comes back to you.</p>
-                <p class="basket-note">On NATI&#x1F989; the payment goes three names deep: the referral you enter, the name that referred it, and the one before that. Each of those you own returns another fifth of the price.</p>
+                <p class="basket-note" data-id-note>Each basket sets the price of its names in NATI.vETH. You pay it in the basket&rsquo;s own token, NATI or <span class="nowrap">NATI&#x1F989;</span>, at the basket&rsquo;s live price. Register with our referral ID and you pay a third less on NATI, a fifth less on <span class="nowrap">NATI&#x1F989;</span>. The same amount goes to whoever owns the referral ID. So once you own a name, use it as the referral for your next one and that amount comes back to you.</p>
+                <p class="basket-note">On <span class="nowrap">NATI&#x1F989;</span> the payment goes three names deep: the referral you enter, the name that referred it, and the one before that. Each of those you own returns another fifth of the price.</p>
                 <p class="basket-note"><span data-id-dollars>Prices in dollars and VRSC load from the Verus chain.</span> The usual 0.0001 VRSC network fee is on top.</p>
 
                 <p class="markets-label" data-reveal="">What a name can do</p>
@@ -443,7 +445,7 @@
                         <p>The new release registers IDs and sub-IDs from Identity, then Identity registrations. It handles referral discounts and sets up your private address. It is an experimental Android build, so use it at your own risk.</p>
                     </div>
                     <ol class="door-steps names-steps">
-                        <li>Hold <strong class="nati">NATI.vETH</strong>. <a href="#verus">Bridge it</a> or buy it in a basket.</li>
+                        <li>Hold the basket&rsquo;s own token, NATI or NATI&#x1F989;. Convert VRSC or <strong class="nati">NATI.vETH</strong> into it on Verus.</li>
                         <li>Install v1.1.1 and open Identity registrations.</li>
                         <li>Pick NATI or NATI&#x1F989;, choose a name, and enter illuminaticoin as the referral.</li>
                     </ol>
@@ -581,7 +583,7 @@
         </div>
     </footer>
 
-    <script src="./assets/js/chain.js?v=wave3ze"></script>
+    <script src="./assets/js/chain.js?v=wave3zf"></script>
     <script src="./assets/js/matrix.js?v=wave3zc"></script>
     <div class="motif">
         <div></div>
