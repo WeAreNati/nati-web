@@ -109,10 +109,11 @@
     return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n)
   }
 
-  // The fee splits into (levels + 2) equal shares. Any referral takes one share
-  // off, and each referral level earns one. The ladder is the net cost when the
-  // buyer holds the first 1, 2, ... levels and those shares come back to them.
-  // It starts after the plain referral price, which has its own row.
+  // The fee splits into (levels + 2) equal shares. A referral takes one share
+  // off the price and pays one share to each referrer, up to `levels` names
+  // back along the chain. A buyer who owns k of those names gets k shares
+  // back, so the card shows that net cost in one row per k, under the plain
+  // referral price.
   function fillIdCard(currency, id, byId) {
     var card = document.querySelector('[data-id-card="' + id + '"]')
     var fee = num(currency.idregistrationfees)
@@ -135,26 +136,54 @@
     if (feeId === VRSC) vrscPer = 1
     else if (feePrice && vrscPrice) vrscPer = vrscPrice / feePrice
 
+    // "≈ $0.28 · 0.53 VRSC" for an amount of the fee currency. It is empty
+    // until the prices are known, and the page hides an empty line.
+    function approx(amount) {
+      if (vrscPer == null) return ""
+      var vrsc = fmt2(amount * vrscPer) + " VRSC"
+      return "≈ " + (usdPerVrsc != null ? usd(amount * vrscPer * usdPerVrsc) + " · " : "") + vrsc
+    }
+
     function set(field, text) {
       var el = card.querySelector('[data-id-field="' + field + '"]')
       if (el) el.textContent = text
     }
     set("fee", fmt(fee))
     set("unit", unit)
-    set("levels", String(levels))
     set("referral", referrals ? fmt(fee - share) + " " + unit : "Off")
+    set("referral-est", referrals ? approx(fee - share) : "")
     if (vrscPer != null) set("vrsc", "≈ " + fmt2(fee * vrscPer))
     if (vrscPer != null && usdPerVrsc != null) set("usd", "≈ " + usd(fee * vrscPer * usdPerVrsc))
     if (feeId === NATI_VETH) set("nati", "≈ " + fmt(fee * 10000))
-
-    if (!referrals || vrscPer == null) return
-    var steps = []
-    for (var k = 1; k <= levels; k++) steps.push(fee - share * (k + 1))
-    set("ladder-vrsc", steps.map(function (n) { return fmt2(n * vrscPer) }).join(" · ") + " VRSC")
     if (usdPerVrsc != null) {
-      set("ladder", steps.map(function (n) { return usd(n * vrscPer * usdPerVrsc) }).join(" · "))
       var dollars = document.querySelector("[data-id-dollars]")
-      if (dollars) dollars.textContent = "Dollar values come from the DAI price in the Verus Bridge.vETH basket."
+      if (dollars) dollars.textContent = "Dollar and VRSC values are estimates from live Verus basket prices."
+    }
+
+    // Rebuild the "of your own" rows from the chain's levels, after the
+    // referral row. With referrals off there are none.
+    var referralCell = card.querySelector('[data-id-field="referral"]')
+    var last = referralCell && referralCell.closest("li")
+    if (!last) return
+    card.querySelectorAll("[data-id-step]").forEach(function (row) { row.remove() })
+    if (!referrals) return
+    for (var k = 1; k <= levels; k++) {
+      var amount = fee - share * (k + 1)
+      var label = levels === 1 ? "With your own referral" : k === 1 ? "With 1 referral of your own" : "With " + k + " of your own"
+      var row = document.createElement("li")
+      row.className = "id-price"
+      row.setAttribute("data-id-step", "")
+      var name = document.createElement("span")
+      name.textContent = label
+      var value = document.createElement("b")
+      var top = document.createElement("span")
+      top.textContent = fmt(amount) + " " + unit
+      var est = document.createElement("small")
+      est.textContent = approx(amount)
+      value.append(top, est)
+      row.append(name, " ", value)
+      last.after(row)
+      last = row
     }
   }
 

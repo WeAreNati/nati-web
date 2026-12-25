@@ -2171,24 +2171,29 @@ html, body {
   color: rgba(var(--c-primary-rgb), .8);
 }
 
-.id-ladder b {
+.id-price b {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   text-align: right;
 }
 
-.id-ladder b span {
+.id-price b span {
   font-size: inherit;
   letter-spacing: 0;
   text-transform: none;
   color: var(--c-primary);
 }
 
-.id-ladder small {
+.id-price small {
   font-size: .72rem;
   font-weight: 400;
   color: rgba(var(--c-primary-rgb), .6);
+}
+
+/* The dollar and VRSC line stays out of the way until live prices fill it. */
+.id-price small:empty {
+  display: none;
 }
 
 .id-refname {
@@ -2516,15 +2521,13 @@ html, body {
 /* Small phones: long ID values sit under their label instead of squeezing it. */
 
 @media screen and (max-width: 420px) {
-  .id-card .basket-reserves li:has([data-id-field="referral"]),
-  .id-card .basket-reserves li.id-ladder,
+  .id-card .basket-reserves li.id-price,
   .id-card .basket-reserves li:has(.id-refname) {
     flex-wrap: wrap;
     gap: .3rem 1rem;
   }
 
-  .id-card .basket-reserves li:has([data-id-field="referral"]) > b,
-  .id-card .basket-reserves li.id-ladder > b,
+  .id-card .basket-reserves li.id-price > b,
   .id-card .basket-reserves li:has(.id-refname) > b {
     margin-left: auto;
   }
